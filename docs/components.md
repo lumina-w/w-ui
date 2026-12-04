@@ -454,6 +454,16 @@ Everything still pending is in [roadmap.md](roadmap.md).
 
 # Organisms
 
+## Sidebar
+
+`Sidebar` is the app navigation: brand, groups of `pill` links, optional profile and footer, and a
+button that collapses it to icons with tooltips. Long menus pass `collapsibleGroups`: each group
+label becomes a `Disclosure` trigger (caret, `aria-expanded`) and its links fold under it, so the
+menu stays short instead of scrolling. The group that holds the current item opens by default and
+reopens when navigation moves into it; the others start closed and keep whatever the person opens.
+When the sidebar is collapsed to icons the groups do not fold, since every link is already one
+icon. Use it in the OS and any dashboard with more than three groups.
+
 ## Navbar
 
 `Navbar` combines a supplied `Logo`, `NavLink` navigation links and a primary `Button` CTA. The

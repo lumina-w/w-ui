@@ -26,6 +26,40 @@ import {
 } from '@/.';
 
 describe('section pieces', () => {
+  it('folds sidebar groups and keeps the current group open', async () => {
+    const user = userEvent.setup();
+    render(
+      <Sidebar
+        label="Sidebar"
+        collapsibleGroups
+        groups={[
+          { label: 'Catalog', items: [{ href: '/products', label: 'Products', current: true }] },
+          { label: 'Business', items: [{ href: '/crm', label: 'CRM' }] },
+        ]}
+        collapseLabel="Collapse sidebar"
+        expandLabel="Expand sidebar"
+      />,
+    );
+
+    const catalog = screen.getByRole('button', { name: 'Catalog' });
+    const business = screen.getByRole('button', { name: 'Business' });
+    expect(catalog).toHaveAttribute('aria-expanded', 'true');
+    expect(business).toHaveAttribute('aria-expanded', 'false');
+    const folded = (name: string) =>
+      screen.getByRole('link', { name, hidden: true }).closest('[inert]') !== null;
+    expect(folded('CRM')).toBe(true);
+    expect(folded('Products')).toBe(false);
+    await user.click(business);
+    expect(business).toHaveAttribute('aria-expanded', 'true');
+    expect(folded('CRM')).toBe(false);
+    await user.click(catalog);
+    expect(folded('Products')).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: 'Collapse sidebar' }));
+    expect(screen.queryByRole('button', { name: 'Catalog' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '/products');
+  });
+
   it.each(['Products', 'Productos'])(
     'keeps the sidebar link named %s when collapsed',
     async (label) => {

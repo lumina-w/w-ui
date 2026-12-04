@@ -48,3 +48,16 @@ export const Default: Story = {
     </div>
   ),
 };
+
+/** Long app menus fold each group under its label; the current group starts open. */
+export const CollapsibleGroups: Story = {
+  render: () => (
+    <div className="grid gap-4">
+      {(['light', 'dark'] as const).map((surface) => (
+        <section key={surface} data-surface={surface} aria-label={`${surface} surface`}>
+          <Sidebar {...sidebar} collapsibleGroups />
+        </section>
+      ))}
+    </div>
+  ),
+};

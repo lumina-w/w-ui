@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { IconButton } from '@/components/atoms/button/button';
 import { Avatar } from '@/components/atoms/avatar/avatar';
 import { Byline } from '@/components/molecules/byline/byline';
+import { Disclosure } from '@/components/molecules/disclosure/disclosure';
 import type { IconName } from '@/icons/icon-data';
 import { Icon } from '@/components/atoms/icon/icon';
 import { Heading } from '@/components/atoms/text/text';
@@ -34,6 +35,11 @@ export interface SidebarProps {
   profile?: { name: string; src?: string; meta?: ReactNode; href?: string };
   collapseLabel: string;
   expandLabel: string;
+  /**
+   * Each group folds under its label (Disclosure), so a long menu stays short. The group with
+   * the current item opens by default and reopens when navigation moves into it.
+   */
+  collapsibleGroups?: boolean;
   className?: string;
 }
 function state(item: SidebarItem): DisabledState {
@@ -50,9 +56,51 @@ export function Sidebar({
   profile,
   collapseLabel,
   expandLabel,
+  collapsibleGroups = false,
   className,
 }: SidebarProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const currentGroup = groups.find((group) => group.items.some((item) => item.current))?.label;
+  const [openGroups, setOpenGroups] = useState<string[]>(currentGroup ? [currentGroup] : []);
+  // Navigating into a closed group opens it (state adjusted during render, not in an effect).
+  const [seenGroup, setSeenGroup] = useState(currentGroup);
+  if (currentGroup !== seenGroup) {
+    setSeenGroup(currentGroup);
+    if (currentGroup && !openGroups.includes(currentGroup))
+      setOpenGroups([...openGroups, currentGroup]);
+  }
+  const renderItems = (group: SidebarGroup) => (
+    <ul>
+      {group.items.map((item) => (
+        <li key={item.href}>
+          {collapsed ? (
+            <Tooltip content={item.label} kind="label">
+              <NavLink
+                {...state(item)}
+                href={item.href}
+                variant="pill"
+                current={item.current}
+                aria-label={item.badge ? `${item.label}, ${item.badge}` : item.label}
+              >
+                {item.icon ? <Icon name={item.icon} /> : item.label}
+              </NavLink>
+            </Tooltip>
+          ) : (
+            <NavLink
+              {...state(item)}
+              href={item.href}
+              variant="pill"
+              current={item.current}
+              badge={item.badge ? <Badge variant="subtle">{item.badge}</Badge> : undefined}
+            >
+              {item.label}
+            </NavLink>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <aside className={cn('w-sidebar', collapsed && 'w-sidebar--collapsed', className)}>
       <div className="w-sidebar__top">
@@ -70,42 +118,30 @@ export function Sidebar({
             .filter((group) => group.items.length > 0)
             .map((group) => (
               <section className="w-sidebar__group" key={group.label}>
-                {!collapsed && (
-                  <Heading level={2} variant="label-sm">
-                    {group.label}
-                  </Heading>
+                {collapsibleGroups && !collapsed ? (
+                  <Disclosure
+                    className="w-sidebar__disclosure"
+                    headingLevel={2}
+                    onOpenChange={(next) =>
+                      setOpenGroups((open) =>
+                        next ? [...open, group.label] : open.filter((name) => name !== group.label),
+                      )
+                    }
+                    open={openGroups.includes(group.label)}
+                    summary={group.label}
+                  >
+                    {renderItems(group)}
+                  </Disclosure>
+                ) : (
+                  <>
+                    {!collapsed && (
+                      <Heading level={2} variant="label-sm">
+                        {group.label}
+                      </Heading>
+                    )}
+                    {renderItems(group)}
+                  </>
                 )}
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item.href}>
-                      {collapsed ? (
-                        <Tooltip content={item.label} kind="label">
-                          <NavLink
-                            {...state(item)}
-                            href={item.href}
-                            variant="pill"
-                            current={item.current}
-                            aria-label={item.badge ? `${item.label}, ${item.badge}` : item.label}
-                          >
-                            {item.icon ? <Icon name={item.icon} /> : item.label}
-                          </NavLink>
-                        </Tooltip>
-                      ) : (
-                        <NavLink
-                          {...state(item)}
-                          href={item.href}
-                          variant="pill"
-                          current={item.current}
-                          badge={
-                            item.badge ? <Badge variant="subtle">{item.badge}</Badge> : undefined
-                          }
-                        >
-                          {item.label}
-                        </NavLink>
-                      )}
-                    </li>
-                  ))}
-                </ul>
               </section>
             ))}
         </nav>

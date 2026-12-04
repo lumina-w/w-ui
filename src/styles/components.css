@@ -3278,6 +3278,24 @@
 .w-sidebar__footer {
   margin-top: auto;
 }
+/* Collapsible groups: the group label is the Disclosure trigger, kept as small as the plain label. */
+.w-sidebar__disclosure {
+  border: 0;
+}
+.w-sidebar__disclosure .w-disclosure__trigger {
+  min-height: var(--w-size-touch-target);
+  padding-block: var(--w-space-1);
+  color: var(--w-color-text-secondary);
+  font-family: var(--w-font-label-sm-family);
+  font-size: var(--w-font-label-sm-size);
+  font-weight: var(--w-font-label-sm-weight);
+  line-height: var(--w-font-label-sm-line-height);
+  letter-spacing: var(--w-font-label-sm-letter-spacing);
+  text-transform: var(--w-font-label-sm-text-transform);
+}
+.w-sidebar__disclosure .w-disclosure__body {
+  padding: 0;
+}
 .w-form-layout {
   display: grid;
   gap: var(--w-space-6);
