@@ -295,6 +295,33 @@ describe('ToastRegion placement', () => {
   });
 });
 
+describe('ToastRegion layering', () => {
+  it('stays in the top layer above anything opened after it', () => {
+    // jsdom has no popover API: these stand in for the browser's.
+    const show = vi.fn();
+    const hide = vi.fn();
+    Object.assign(HTMLElement.prototype, { showPopover: show, hidePopover: hide });
+    const { container } = render(<ToastRegion onDismiss={() => undefined} toasts={[]} />);
+    const region = container.querySelector('.w-toast-region');
+    expect(region).toHaveAttribute('popover', 'manual');
+    expect(show).toHaveBeenCalledTimes(1);
+
+    const menu = document.createElement('div');
+    document.body.append(menu);
+    act(() => {
+      menu.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'open' }));
+    });
+    expect(show).toHaveBeenCalledTimes(2);
+    act(() => {
+      menu.dispatchEvent(Object.assign(new Event('toggle'), { newState: 'closed' }));
+    });
+    expect(show).toHaveBeenCalledTimes(2);
+    menu.remove();
+    Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
+    Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
+  });
+});
+
 describe('CodeBlock copy', () => {
   it('copies the code and names the copied state for two seconds', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);

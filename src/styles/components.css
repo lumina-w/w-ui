@@ -2803,6 +2803,19 @@
     gap: var(--w-layout-float-gap);
     width: min(24rem, calc(100vw - var(--w-layout-float-offset) * 2));
   }
+  /* The stack is a popover for the top layer: drop the browser's popover box. */
+  .w-toast-region[popover] {
+    inset: auto var(--w-layout-float-offset) var(--w-layout-float-offset) auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+  .w-toast-region--top-end[popover] {
+    inset: var(--w-layout-float-offset) var(--w-layout-float-offset) auto auto;
+  }
   .w-toast-region--top-end {
     top: var(--w-layout-float-offset);
     bottom: auto;
