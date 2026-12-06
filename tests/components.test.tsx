@@ -41,6 +41,7 @@ import {
   buttonClassName,
   iconNames,
   ConfirmDialog,
+  Card,
   Dialog,
 } from '@/.';
 
@@ -782,6 +783,15 @@ describe('SSR', () => {
     );
     expect(markup).toContain('w-button');
     expect(markup).toContain('w-icon-button');
+  });
+});
+
+describe('Card padding', () => {
+  it('is spacious only when asked', () => {
+    const { rerender } = render(<Card padding="spacious">Body</Card>);
+    expect(screen.getByText('Body')).toHaveClass('w-card--spacious');
+    rerender(<Card>Body</Card>);
+    expect(screen.getByText('Body')).not.toHaveClass('w-card--spacious');
   });
 });
 
