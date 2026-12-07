@@ -318,6 +318,13 @@ Inline message in the page flow, with a 4px left bar and a tinted background: `i
 Value, label, optional note and trend. Sizes `lg` (landing headline), `md` (result grids),
 `sm` (dashboard KPIs). The trend is green when it is good news, red otherwise.
 
+## Stepper
+
+Position in a flow split into steps (password reset, onboarding): numbered steps in one row
+with `Index`, the current one marked with `aria-current="step"`, over a `ProgressBar` named by
+`progressLabel` ("Step 1 of 2"). Steps done and the current one are brand blue, the ones ahead
+muted. It only shows where the person is: the flow moves between steps, never the stepper.
+
 ## Breadcrumbs
 
 Path from the home page to the current one, above the page title (blog posts, OS settings), in
@@ -390,6 +397,34 @@ The reason appears in a tooltip and contributes to the accessible description. D
 icon buttons and filter chips remain keyboard focusable while blocking activation; native form
 controls retain their disabled behavior and their tooltip wrapper can receive keyboard focus.
 For an IconButton wrapped in a label Tooltip, the disabled reason replaces the visible label bubble.
+
+## Date input
+
+`DateInput` is the date field: never `<Input type="date">`, whose picker is the browser's own and
+cannot take the brand. The trigger reads like an input with the chosen date (formatted with
+`locale`, `dateStyle: 'medium'`) and a `calendar-blank` icon in the icon blue. It opens a calendar
+below it that fades and slides: the month title between previous and next buttons, weekday
+headers and six weeks. Today has a blue outline, the chosen day is filled blue, days outside
+`min` and `max` are dimmed and cannot be chosen. Keys: arrows move a day or a week, Page Up and
+Page Down a month, Home and End to the start and end of the week, Enter or Space choose, Escape
+closes and returns focus to the trigger. The value is `YYYY-MM-DD` (`onValueChange`), `name`
+submits it through a hidden input, and it takes the `Field` control props like `Select`.
+Pass translated `labels` (`open`, `previousMonth`, `nextMonth`) and `weekStartsOn` (1, Monday, by
+default).
+
+```tsx
+<Field label="Due date" placeholder="Choose a date">
+  {(control) => (
+    <DateInput
+      {...control}
+      locale="es-CO"
+      labels={{ open: 'Elegir fecha', previousMonth: 'Mes anterior', nextMonth: 'Mes siguiente' }}
+      value={due}
+      onValueChange={setDue}
+    />
+  )}
+</Field>
+```
 
 ## Search field
 
@@ -501,7 +536,8 @@ the account label (the person's name) opens a `DropdownMenu` aligned to the end,
 actions. Use it for the profile link and sign out, in that order, with sign out last and
 `danger`. Do not open a dialog from the CTA to fake a menu. When both are given, `account` wins; in
 the mobile menu, choosing an item also closes the menu. `search` takes a `ModuleSearch`, shown on
-desktop and next to the menu toggle on mobile. Pass `account.identity` (`name`, `detail` such as the role, optional photo `src`) to show the
+desktop and next to the menu toggle on mobile. On desktop the controls read, left to right, search,
+`status` (the sync indicator), language and theme, with one equal gap between them. Pass `account.identity` (`name`, `detail` such as the role, optional photo `src`) to show the
 person instead of the icon button: a small `Avatar`, the name and the detail under it, and a caret
 that turns when the menu opens.
 
@@ -522,7 +558,7 @@ that turns when the menu opens.
 ## Module search
 
 `ModuleSearch` is the app-wide search of signed-in apps: a search icon button, and Ctrl+K (⌘K on
-Apple devices), open a modal that filters the product's modules, sections and actions as the user
+Apple devices), open a modal, horizontally centred, that filters the product's modules, sections and actions as the user
 types. With an empty query it lists the `primary` items (all items when none is primary). Matching
 ignores accents and case and also reads `category` and `keywords` (synonyms, old names, the other
 language). Arrows move, Enter opens the highlighted result, Escape clears the query and then
