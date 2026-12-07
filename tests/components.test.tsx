@@ -41,7 +41,10 @@ import {
   buttonClassName,
   iconNames,
   ConfirmDialog,
+  Card,
   Dialog,
+  PasswordInput,
+  Field,
 } from '@/.';
 
 describe('Button', () => {
@@ -785,7 +788,55 @@ describe('SSR', () => {
   });
 });
 
+describe('PasswordInput', () => {
+  it('reveals and hides what was typed', async () => {
+    render(
+      <PasswordInput aria-label="Password" revealLabel="Show password" defaultValue="secret" />,
+    );
+    const input = screen.getByLabelText('Password');
+    const toggle = screen.getByRole('button', { name: 'Show password' });
+    expect(input).toHaveAttribute('type', 'password');
+    expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await userEvent.click(toggle);
+    expect(input).toHaveAttribute('type', 'text');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('shows an eye to reveal and a crossed eye to hide', () => {
+    render(<PasswordInput aria-label="Password" revealLabel="Show password" />);
+    const toggle = screen.getByRole('button', { name: 'Show password' });
+    expect(toggle.querySelector('.w-password-input__icon--show')).not.toBeNull();
+    expect(toggle.querySelector('.w-password-input__icon--hide')).not.toBeNull();
+  });
+});
+
+describe('Field placeholder', () => {
+  it('hands the placeholder to the control', () => {
+    render(
+      <Field label="Email" placeholder="name@luminaw.co">
+        {(control) => <input {...control} />}
+      </Field>,
+    );
+    expect(screen.getByLabelText('Email')).toHaveAttribute('placeholder', 'name@luminaw.co');
+  });
+});
+
+describe('Card padding', () => {
+  it('is spacious only when asked', () => {
+    const { rerender } = render(<Card padding="spacious">Body</Card>);
+    expect(screen.getByText('Body')).toHaveClass('w-card--spacious');
+    rerender(<Card>Body</Card>);
+    expect(screen.getByText('Body')).not.toHaveClass('w-card--spacious');
+  });
+});
+
 describe('Dialog', () => {
+  it('centres itself and lets a narrow one grow with its content', () => {
+    const css = readFileSync(resolve(__dirname, '../src/styles/components.css'), 'utf8');
+    expect(css).toMatch(/\.w-dialog \{[^}]*margin: auto;/);
+    expect(css).toMatch(/\.w-dialog--narrow \{[^}]*width: fit-content;/);
+  });
+
   it('takes the narrow panel width only when asked', () => {
     const { rerender } = render(
       <Dialog open title="Sign in" onClose={() => {}} size="narrow">

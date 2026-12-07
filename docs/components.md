@@ -21,6 +21,12 @@ light and a dark surface side by side, with the same guidance.
 
 Every tier carries an icon, always before the label, except `tertiary`, which never has one.
 
+Every button label starts with the verb of its action, in one form per language, with no
+variations: the infinitive in Spanish ("Guardar", "Agregar", "Restablecer", "Pedir ayuda") and
+the imperative in English ("Save", "Add", "Reset", "Ask for help"). Never a conjugated or
+pronominal form ("Guarda", "Restablécela"), a question or a noun alone. Loading and state labels
+keep naming the state on display ("Guardando", "Saved").
+
 | Variant     | Use it for                                                                                  | Avoid                                      |
 | ----------- | ------------------------------------------------------------------------------------------- | ------------------------------------------ |
 | `primary`   | The one main action of a view or section: quote, contact, publish, sign in                  | More than one per section                  |
@@ -142,6 +148,10 @@ renders visible text between decorative rules ("Or").
 
 Label above, control, then helper or error text below. Connect them with `htmlFor`/`id` and
 `aria-describedby`.
+
+`PasswordInput` is an Input for passwords with a reveal button (`revealLabel`, pressed while the
+password shows): an eye to show it and a crossed eye to hide it, cross-faded; its icon keeps the icon blue
+(`--w-color-action-primary`), like every icon outside a button.
 
 | Atom                      | Use it for                                                                        |
 | ------------------------- | --------------------------------------------------------------------------------- |
@@ -344,7 +354,9 @@ route never changes.
 
 Label, control, helper and error wired together: ids, `aria-describedby`, invalid and required
 state. The control comes from a render function, `{(control) => <Input {...control} />}`, so it
-works with Input, Textarea, Select and Slider. Every form field uses it.
+works with Input, PasswordInput, Textarea, Select and Slider. Every form field uses it. Give every
+text field a `placeholder`, an example of what to type ("name@luminaw.co", "123456"), never the label
+again; Field hands it to the control.
 
 ## Dropdown menu
 
@@ -412,7 +424,7 @@ item a unique `value` and an accessible text label. Provide `label` to distingui
 
 ## Card, row and empty state
 
-`Card` groups one item on a bordered or flat surface. Optional `media` accepts visual content,
+`Card` groups one item on a bordered or flat surface. `padding="spacious"` gives a lone panel, such as a sign-in card, `--w-space-8` padding. Optional `media` accepts visual content,
 such as `Figure`, at the card edge by default or within its padding with `mediaPlacement="inset"`.
 Compose its content with badges, links, bylines and actions as needed. `Row` displays a label, content and
 optional independent actions. `EmptyState` explains an empty result and can include an action.
@@ -428,7 +440,7 @@ can be featured or wide. Article cards also support the tall layout.
 
 ## Dialog and pagination
 
-`Dialog` uses a native modal dialog and leaves its open state to the caller. `size="narrow"` makes it `--w-layout-panel-narrow` wide, for single-column forms such as a sign-in, a code or a new password. A dialog never scrolls sideways: long words and button labels wrap, and anything wider is clipped. Escape and a click
+`Dialog` uses a native modal dialog and leaves its open state to the caller. `size="narrow"` makes it at least `--w-layout-panel-narrow` wide, wider when its content needs it, with `--w-space-8` padding, for single-column forms such as a sign-in, a code or a new password. A dialog never scrolls sideways: long words and button labels wrap, and anything wider is clipped. Escape and a click
 on the backdrop call `onClose` (a press that starts inside the dialog, such as a text selection,
 never closes it). Opening and closing fade, backdrop included, so closing one dialog while
 opening another in the same render cross-fades between them. `ConfirmDialog` adds confirmation

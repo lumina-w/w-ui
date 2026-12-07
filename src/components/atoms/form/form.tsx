@@ -2,6 +2,7 @@ import {
   useEffect,
   useId,
   useRef,
+  useState,
   type InputHTMLAttributes,
   type LabelHTMLAttributes,
   type ReactNode,
@@ -10,6 +11,7 @@ import {
 import { cn } from '@/lib/cn';
 import { describedBy, type DisabledState } from '@/lib/disabled';
 import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
+import { Icon } from '@/components/atoms/icon/icon';
 
 /** Tooltip id for a control disabled with a reason, merged into its `aria-describedby`. */
 export function useDisabledHint(
@@ -75,6 +77,38 @@ export function Input({
         aria-describedby={hint.describedBy}
       />
     </DisabledReason>
+  );
+}
+
+export type PasswordInputProps = InputProps & {
+  /** Accessible name of the reveal button ("Show password"); its pressed state says whether it shows. */
+  revealLabel: string;
+};
+
+/**
+ * Password input with a button that reveals what was typed: an eye to show it, a crossed eye to
+ * hide it, cross-faded. Its icon keeps the icon blue, like every icon outside a button.
+ */
+export function PasswordInput({ revealLabel, className, ...props }: PasswordInputProps) {
+  const [visible, setVisible] = useState(false);
+  const disabled = props.disabled;
+  return (
+    <span className={cn('w-password-input', className)}>
+      <Input {...props} type={visible ? 'text' : 'password'} />
+      <button
+        type="button"
+        className="w-password-input__toggle"
+        aria-label={revealLabel}
+        aria-pressed={visible}
+        aria-controls={props.id}
+        disabled={disabled}
+        onClick={() => setVisible((shown) => !shown)}
+      >
+        {/* Both icons stay mounted so the swap can cross-fade: eye shows, eye-slash hides. */}
+        <Icon name="eye" className="w-password-input__icon w-password-input__icon--show" />
+        <Icon name="eye-slash" className="w-password-input__icon w-password-input__icon--hide" />
+      </button>
+    </span>
   );
 }
 
