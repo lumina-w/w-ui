@@ -35,7 +35,7 @@
     "node": ">=24 <27"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org",
+    "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "sideEffects": [
