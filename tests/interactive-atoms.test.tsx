@@ -145,13 +145,29 @@ describe('Tooltip edge fit', () => {
       .querySelector<HTMLElement>('.w-tooltip__bubble')!
       .style.getPropertyValue('--_tooltip-shift');
 
-  it('slides a bubble near the right edge back into the viewport', () => {
+  const bubble = () => document.querySelector<HTMLElement>('.w-tooltip__bubble')!;
+
+  it('opens on the right by default when the viewport has room', () => {
+    const restore = place(100, 40);
+    render(
+      <Tooltip content="Takes about two minutes">
+        <button type="button">Quote</button>
+      </Tooltip>,
+    );
+    // 140 + 8 + 160 + 8 = 316, inside 390.
+    expect(bubble()).toHaveClass('w-tooltip__bubble--right');
+    expect(shift()).toBe('0px');
+    restore();
+  });
+
+  it('moves a right bubble above its trigger near the right edge and slides it back in', () => {
     const restore = place(350, 40);
     render(
       <Tooltip content="Write something first">
         <button type="button">Send</button>
       </Tooltip>,
     );
+    expect(bubble()).toHaveClass('w-tooltip__bubble--top');
     // Centre 370, bubble 290..450: 68 px past the 382 px limit.
     expect(shift()).toBe('-68px');
     restore();
@@ -160,7 +176,7 @@ describe('Tooltip edge fit', () => {
   it('slides a bubble near the left edge right and leaves a centred one alone', () => {
     const restore = place(0, 40);
     render(
-      <Tooltip content="You are on the first page">
+      <Tooltip content="You are on the first page" placement="top">
         <button type="button">Previous</button>
       </Tooltip>,
     );

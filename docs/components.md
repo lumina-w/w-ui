@@ -347,8 +347,10 @@ A short hint on hover and keyboard focus that fades in and out, stays while the 
 it and closes with Escape. `kind="label"` names an icon-only button for sighted users (the
 button already carries the same name, so the bubble is hidden from screen readers);
 `description` (default) adds a hint to a control that has a visible name. Never put links or
-actions inside; use a dropdown menu for those. Near a viewport edge the bubble slides inward and
-keeps 8px of margin, so it is never cut off and never widens the page, even while hidden.
+actions inside; use a dropdown menu for those. It opens on the right by default; `top` and
+`bottom` are the other placements. A right bubble with no room before the viewport edge opens
+above instead, and a bubble above or below slides inward near an edge and keeps 8px of margin, so
+it is never cut off and never widens the page, even while hidden.
 
 ## Skeleton
 

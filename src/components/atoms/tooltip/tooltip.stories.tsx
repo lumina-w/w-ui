@@ -7,10 +7,11 @@ export default meta;
 type Story = StoryObj;
 // `kind` changes only what screen readers hear (`label` hides a bubble that repeats an icon-only
 // control's name), so the stories differ by placement.
-export const Top: Story = {
+/** On the right, the default; above the trigger when the viewport has no room. */
+export const Default: Story = {
   render: () => (
     <Modes>
-      <div className="flex flex-wrap items-center gap-4 pt-10">
+      <div className="flex flex-wrap items-center gap-4 pr-48">
         <A.Tooltip content="Takes about two minutes" visible>
           <A.Button icon="calculator" size="md" variant="secondary">
             Quote
@@ -20,11 +21,11 @@ export const Top: Story = {
     </Modes>
   ),
 };
-export const Right: Story = {
+export const Top: Story = {
   render: () => (
     <Modes>
-      <div className="flex flex-wrap items-center gap-4 pr-32">
-        <A.Tooltip content="Share" kind="label" placement="right" visible>
+      <div className="flex flex-wrap items-center gap-4 pt-10">
+        <A.Tooltip content="Share" kind="label" placement="top" visible>
           <A.IconButton icon="share-network" label="Share" />
         </A.Tooltip>
       </div>

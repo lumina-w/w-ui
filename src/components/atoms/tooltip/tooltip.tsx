@@ -28,6 +28,7 @@ export interface TooltipProps {
    * screen readers so the name is not read twice.
    */
   kind?: 'description' | 'label';
+  /** `right` by default; it moves above the trigger when the viewport has no room on the right. */
   placement?: TooltipPlacement;
   /**
    * Bubble id. Pass it when the described control is nested inside `children` (a checkbox
@@ -45,6 +46,8 @@ export interface TooltipProps {
 
 /** Space kept between an absolute bubble and the viewport edge, in pixels. */
 const EDGE = 8;
+/** Space between a trigger and a bubble on its right (`--w-space-2`). */
+const GAP = 8;
 
 /**
  * Bubble shown on hover and keyboard focus. It stays while the pointer is over it and closes
@@ -54,7 +57,7 @@ export function Tooltip({
   content,
   children,
   kind = 'description',
-  placement = 'top',
+  placement = 'right',
   id,
   strategy = 'absolute',
   className,
@@ -65,6 +68,7 @@ export function Tooltip({
   const [dismissed, setDismissed] = useState(false);
   const [active, setActive] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0, placement });
+  const [fitted, setFitted] = useState(placement);
   const describes = kind === 'description';
 
   const root = useRef<HTMLSpanElement>(null);
@@ -92,14 +96,21 @@ export function Tooltip({
         placement: nextPlacement,
       });
     };
-    // An absolute bubble is centred on its trigger; near a viewport edge it slides inward, so it
-    // is never cut off and, even while hidden, never widens the page.
+    // An absolute bubble on the right moves above its trigger when it would pass the viewport
+    // edge. One above or below is centred and slides inward near an edge, so it is never cut off
+    // and, even while hidden, never widens the page.
     const fit = () => {
       const bubble = node.querySelector<HTMLElement>(':scope > .w-tooltip__bubble');
-      if (!bubble || placement === 'right') return;
+      if (!bubble) return;
       const rect = node.getBoundingClientRect();
       const width = bubble.offsetWidth;
       const viewport = document.documentElement.clientWidth;
+      if (placement === 'right' && rect.right + GAP + width + EDGE <= viewport) {
+        setFitted('right');
+        bubble.style.setProperty('--_tooltip-shift', '0px');
+        return;
+      }
+      setFitted(placement === 'right' ? 'top' : placement);
       const left = rect.left + rect.width / 2 - width / 2;
       const shift = Math.max(EDGE - left, Math.min(0, viewport - EDGE - (left + width)));
       bubble.style.setProperty('--_tooltip-shift', `${Math.round(shift)}px`);
@@ -144,7 +155,7 @@ export function Tooltip({
       aria-hidden={describes ? undefined : true}
       className={cn(
         'w-tooltip__bubble',
-        `w-tooltip__bubble--${placement}`,
+        `w-tooltip__bubble--${strategy === 'absolute' ? fitted : placement}`,
         strategy === 'fixed' && 'w-tooltip__bubble--portal',
       )}
       data-visible={((active || visible) && !dismissed) || undefined}

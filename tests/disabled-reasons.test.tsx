@@ -227,7 +227,7 @@ describe('Tooltip', () => {
 
   it('places a fixed bubble from the trigger rectangle', () => {
     render(
-      <Tooltip content="Hint" strategy="fixed">
+      <Tooltip content="Hint" placement="top" strategy="fixed">
         <button type="button">Go</button>
       </Tooltip>,
     );
