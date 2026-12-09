@@ -27,3 +27,5 @@ jobs:
       id-token: write
     with:
       runner-label: ubuntu-latest
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
