@@ -173,13 +173,6 @@ export const BreadcrumbTrails: Story = {
             { label: 'Design systems' },
           ]}
         />
-        <Breadcrumbs
-          items={[
-            { label: 'Settings', href: '#settings' },
-            { label: 'Security', href: '#security' },
-            { label: 'Two-step sign in' },
-          ]}
-        />
       </Usage>
     </Modes>
   ),
