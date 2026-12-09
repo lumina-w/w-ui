@@ -542,14 +542,16 @@
   .w-floating-button:hover {
     background-color: var(--w-color-action-primary-hover);
   }
+  /* Secondary button look; the page background stands in for its transparent fill so the
+     floating link stays opaque over content. */
   .w-floating-button--secondary {
     border: var(--w-border-width-thin) solid var(--w-color-border-strong);
-    background-color: var(--w-color-bg-surface);
+    background-color: var(--w-color-bg-canvas);
     color: var(--w-color-text-primary);
   }
   .w-floating-button--secondary:hover {
     border-color: var(--w-color-text-link);
-    background-color: var(--w-color-bg-surface);
+    background-color: var(--w-color-bg-canvas);
     color: var(--w-color-text-link);
   }
   .w-floating-button:focus-visible {

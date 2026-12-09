@@ -153,7 +153,8 @@ accessible name.
 ## Floating button
 
 One persistent link to a destination or back to the top of the page, fixed bottom right by its
-parent stack. `primary` uses the action color; `secondary` is used for back to top. Set `target`
+parent stack. `primary` takes the primary button styles; `secondary`, used for back to top, takes
+the secondary button styles on the page background. Set `target`
 for every use to choose where the destination opens. The page controls when the back-to-top
 shortcut appears after scrolling.
 
