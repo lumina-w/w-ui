@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
+import { Modes, WithError } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
 const meta = { title: 'Atoms/Select', component: A.Select } satisfies Meta;
@@ -75,17 +75,18 @@ export const NoOptionsAvailable: Story = {
 export const Invalid: Story = {
   render: () => (
     <Modes>
-      <div className="grid max-w-sm gap-2">
-        <A.Select
-          aria-describedby="plan-error"
-          aria-label="Plan"
-          emptyText="No plans available"
-          invalid
-          options={[{ value: 'basic', label: 'Basic' }]}
-          placeholder="Choose a plan"
-        />
-        <A.ErrorText id="plan-error">Choose a plan to continue.</A.ErrorText>
-      </div>
+      <WithError message="Choose a plan to continue.">
+        {(error) => (
+          <A.Select
+            aria-describedby={error}
+            aria-label="Plan"
+            emptyText="No plans available"
+            invalid
+            options={[{ value: 'basic', label: 'Basic' }]}
+            placeholder="Choose a plan"
+          />
+        )}
+      </WithError>
     </Modes>
   ),
 };

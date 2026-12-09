@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
+import { Modes, WithError } from '@/components/story-kit';
 import { DateInput } from '@/components/molecules/date-input/date-input';
 
 const labels = { open: 'Choose date', previousMonth: 'Previous month', nextMonth: 'Next month' };
@@ -34,6 +34,24 @@ export const Selected: Story = {
           max="2026-12-31"
         />
       </div>
+    </Modes>
+  ),
+};
+export const Invalid: Story = {
+  render: () => (
+    <Modes>
+      <WithError message="Choose a date after today.">
+        {(error) => (
+          <DateInput
+            aria-describedby={error}
+            aria-label="Due date"
+            defaultValue="2026-11-20"
+            invalid
+            labels={labels}
+            locale="en-US"
+          />
+        )}
+      </WithError>
     </Modes>
   ),
 };

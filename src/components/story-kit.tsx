@@ -1,4 +1,7 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import { useId, type ReactNode } from 'react';
+import { ErrorText } from '@/components/atoms/form/form';
 
 /*
  * Every story renders the component on a light and on a dark surface side by side, because the
@@ -57,6 +60,23 @@ export function CenteredModes({ children }: { children: () => ReactNode }) {
           {children()}
         </section>
       ))}
+    </div>
+  );
+}
+
+/** An invalid control with its error message below, linked through `aria-describedby`. */
+export function WithError({
+  message,
+  children,
+}: {
+  message: string;
+  children: (errorId: string) => ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="grid max-w-sm gap-2">
+      {children(id)}
+      <ErrorText id={id}>{message}</ErrorText>
     </div>
   );
 }

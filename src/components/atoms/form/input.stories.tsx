@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
+import { Modes, WithError } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
 const meta = { title: 'Atoms/Input', component: A.Input } satisfies Meta;
@@ -26,9 +26,11 @@ export const Filled: Story = {
 export const Invalid: Story = {
   render: () => (
     <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Input aria-label="Email" defaultValue="name@" invalid />
-      </div>
+      <WithError message="Enter a complete email, like name@example.com.">
+        {(error) => (
+          <A.Input aria-describedby={error} aria-label="Email" defaultValue="name@" invalid />
+        )}
+      </WithError>
     </Modes>
   ),
 };

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Modes } from '@/components/story-kit';
+import { Modes, WithError } from '@/components/story-kit';
 import * as A from '@/components/atoms/index';
 
 const meta = { title: 'Atoms/Checkbox', component: A.Checkbox } satisfies Meta;
@@ -26,9 +26,13 @@ export const Checked: Story = {
 export const Invalid: Story = {
   render: () => (
     <Modes>
-      <div className="flex flex-wrap items-center gap-4">
-        <A.Checkbox invalid>Invalid</A.Checkbox>
-      </div>
+      <WithError message="Accept the terms to continue.">
+        {(error) => (
+          <A.Checkbox aria-describedby={error} invalid>
+            I accept the terms
+          </A.Checkbox>
+        )}
+      </WithError>
     </Modes>
   ),
 };
