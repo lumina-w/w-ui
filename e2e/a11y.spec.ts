@@ -39,6 +39,8 @@ const stories = [
   'atoms-statusbadge--default',
   'atoms-statusdot--default',
   'atoms-switch--default',
+  'atoms-switch--checked',
+  'atoms-switch--disabled',
   'atoms-tag--default',
   'atoms-text--default',
   'atoms-textarea--default',

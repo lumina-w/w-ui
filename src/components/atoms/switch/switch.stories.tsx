@@ -9,13 +9,27 @@ export const Default: Story = {
   render: () => (
     <Modes>
       <div className="flex flex-wrap items-center gap-4">
-        <>
-          <A.Switch defaultChecked>Email notifications</A.Switch>
-          <A.Switch>Autosave drafts</A.Switch>
-          <A.Switch disabled disabledReason="Coming soon">
-            Beta features
-          </A.Switch>
-        </>
+        <A.Switch>Autosave drafts</A.Switch>
+      </div>
+    </Modes>
+  ),
+};
+export const Checked: Story = {
+  render: () => (
+    <Modes>
+      <div className="flex flex-wrap items-center gap-4">
+        <A.Switch defaultChecked>Email notifications</A.Switch>
+      </div>
+    </Modes>
+  ),
+};
+export const Disabled: Story = {
+  render: () => (
+    <Modes>
+      <div className="flex flex-wrap items-center gap-4">
+        <A.Switch disabled disabledReason="Coming soon">
+          Beta features
+        </A.Switch>
       </div>
     </Modes>
   ),
