@@ -59,3 +59,27 @@ export const Multiple: Story = {
     </Modes>
   ),
 };
+export const WithCount: Story = {
+  render: () => (
+    <Modes>
+      <fieldset className="flex flex-wrap gap-4 border-0 p-0">
+        <legend className="sr-only">Status</legend>
+        <A.ChoiceChip count={12} name="status" value="open" defaultChecked>
+          Open
+        </A.ChoiceChip>
+        <A.ChoiceChip count={4} name="status" value="review">
+          In review
+        </A.ChoiceChip>
+        <A.ChoiceChip
+          count={0}
+          name="status"
+          value="closed"
+          disabled
+          disabledReason="No closed items yet"
+        >
+          Closed
+        </A.ChoiceChip>
+      </fieldset>
+    </Modes>
+  ),
+};

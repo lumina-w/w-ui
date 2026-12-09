@@ -7,6 +7,8 @@ import { DisabledReason } from '@/components/atoms/tooltip/tooltip';
 export type ChoiceChipProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'disabled'> &
   DisabledState & {
     children: ReactNode;
+    /** Visible counter (results per option); read after the label. */
+    count?: number;
     /** `radio` picks one in a group (budget, service); `checkbox` picks several. */
     type?: 'radio' | 'checkbox';
   };
@@ -14,6 +16,7 @@ export type ChoiceChipProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'
 /** Form option shown as a chip; turns brand blue when chosen. Group it in a fieldset. */
 export function ChoiceChip({
   children,
+  count,
   type = 'radio',
   className,
   disabled,
@@ -32,6 +35,12 @@ export function ChoiceChip({
           aria-describedby={hint.describedBy}
         />
         <span>{children}</span>
+        {count !== undefined && (
+          <>
+            {' '}
+            <span className="w-choice-chip__count">{count}</span>
+          </>
+        )}
       </label>
     </DisabledReason>
   );

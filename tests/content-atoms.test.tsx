@@ -332,6 +332,15 @@ describe('ChoiceChip', () => {
     expect(radio).toBeChecked();
     expect(screen.getByRole('checkbox', { name: 'Web' })).not.toBeChecked();
   });
+
+  it('reads the count after the label', () => {
+    render(
+      <ChoiceChip count={12} name="status" value="open">
+        Open
+      </ChoiceChip>,
+    );
+    expect(screen.getByRole('radio', { name: 'Open 12' })).toBeInTheDocument();
+  });
 });
 
 describe('Logo', () => {

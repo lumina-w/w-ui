@@ -1724,6 +1724,16 @@
     opacity: 0;
     cursor: inherit;
   }
+  .w-choice-chip__count {
+    margin-inline-start: var(--w-space-1-5);
+    color: var(--w-color-text-secondary);
+    font-family: var(--w-font-family-mono);
+    font-size: var(--w-font-label-sm-size);
+  }
+  .w-choice-chip:hover:not(:has(:disabled)) .w-choice-chip__count,
+  .w-choice-chip:has(:checked) .w-choice-chip__count {
+    color: inherit;
+  }
   .w-choice-chip:hover:not(:has(:disabled)) {
     border-color: var(--w-color-text-link);
     color: var(--w-color-text-link);

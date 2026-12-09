@@ -316,6 +316,7 @@ with `size="xl"` in profile editors instead of a `FileUpload`.
   on hover and on its own page (`current`). A static label is `Badge`.
 - `ChoiceChip`: a form option drawn as a chip (budget, service). Radio by default,
   `type="checkbox"` for several; brand blue when chosen. Group it in a fieldset with a legend.
+  `count` shows how many results each option holds, read after the label.
 
 ## Markers, lists and code
 
