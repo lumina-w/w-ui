@@ -31,14 +31,42 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Each state of the same list. */
-export const States: Story = {
+/** Waiting for the list, with the default spinner. */
+export const Loading: Story = {
   render: () => (
     <Modes>
       <DataState status="loading" {...messages} />
+    </Modes>
+  ),
+};
+/** Waiting for the list, with a skeleton in its shape. */
+export const LoadingSkeleton: Story = {
+  render: () => (
+    <Modes>
       <DataState status="loading" {...messages} loading={<Skeleton lines={3} />} />
+    </Modes>
+  ),
+};
+/** The list could not load; the action retries. */
+export const Error: Story = {
+  render: () => (
+    <Modes>
       <DataState status="error" {...messages} />
+    </Modes>
+  ),
+};
+/** Loaded with no items; the action creates the first one. */
+export const Empty: Story = {
+  render: () => (
+    <Modes>
       <DataState status="empty" {...messages} />
+    </Modes>
+  ),
+};
+/** Loaded with items. */
+export const Ready: Story = {
+  render: () => (
+    <Modes>
       <DataState status="ready" {...messages}>
         <Row label="Creador A">En conversación</Row>
       </DataState>
