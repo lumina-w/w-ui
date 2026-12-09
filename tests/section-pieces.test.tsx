@@ -253,6 +253,7 @@ describe('section pieces', () => {
     expect(screen.getByText('Feature')).toBeInTheDocument();
     expect(screen.getByText('Product note')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Explore' })).toHaveAttribute('href', '/product');
+    expect(screen.getByRole('link', { name: 'Explore' })).toHaveClass('w-button--tertiary');
     await userEvent.click(screen.getByRole('button', { name: 'Save article' }));
     expect(save).toHaveBeenCalledOnce();
     expect(screen.getByRole('link', { name: 'Read case' })).toHaveAttribute('href', '/project');

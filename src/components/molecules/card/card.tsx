@@ -85,11 +85,7 @@ export function ProductCard({
       </List>
       {chips && chips.length > 0 && <ChipList items={chips} />}
       <div className="w-product-card__actions">
-        <Button
-          href={action.href}
-          icon="arrow-right"
-          variant={status === 'live' ? 'primary' : 'secondary'}
-        >
+        <Button href={action.href} variant="tertiary">
           {action.label}
         </Button>
       </div>
