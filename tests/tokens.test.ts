@@ -58,11 +58,11 @@ describe('generated files', () => {
     }
   });
 
-  it('keep the avatar upload button on the surface colour and fade dialogs out as well as in', () => {
+  it('keep the avatar upload button opaque on the page background and fade dialogs out as well as in', () => {
     const css = read('src/styles/components.css');
     const button = css.slice(css.indexOf('.w-avatar-upload__button {'));
     expect(button.slice(0, button.indexOf('}'))).toContain(
-      'background-color: var(--w-color-bg-surface);',
+      'background-color: var(--w-color-bg-canvas);',
     );
     expect(css).toMatch(/\.w-dialog::backdrop \{\s*background-color: transparent;/);
     expect(css).toMatch(

@@ -4,6 +4,7 @@ import { useRef, type ChangeEvent } from 'react';
 import { cn } from '@/lib/cn';
 import { Avatar, type AvatarProps } from '@/components/atoms/avatar/avatar';
 import { Icon } from '@/components/atoms/icon/icon';
+import { Spinner } from '@/components/atoms/spinner/spinner';
 
 export type AvatarUploadProps = AvatarProps & {
   /** Accessible name of the upload button ("Change profile photo"). */
@@ -19,7 +20,7 @@ export type AvatarUploadProps = AvatarProps & {
   onReject?: (files: File[]) => void;
   /** Form name of the file input; `name` is the person's name, as on `Avatar`. */
   inputName?: string;
-  /** While the caller uploads: the button is busy and ignores clicks. */
+  /** While the caller uploads: the button shows a spinner and ignores clicks. */
   busy?: boolean;
 };
 
@@ -75,7 +76,7 @@ export function AvatarUpload({
           if (!busy) input.current?.click();
         }}
       >
-        <Icon name="upload-simple" size="sm" />
+        {busy ? <Spinner size="sm" /> : <Icon name="upload-simple" size="sm" />}
       </button>
       <input
         ref={input}

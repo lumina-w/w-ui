@@ -701,6 +701,7 @@ describe('AvatarUpload', () => {
     const pick = vi.spyOn(container.querySelector('input')!, 'click');
     const button = screen.getByRole('button', { name: 'Change photo' });
     expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(button.querySelector('.w-spinner')).not.toBeNull();
     fireEvent.click(button);
     expect(pick).not.toHaveBeenCalled();
   });

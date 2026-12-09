@@ -282,9 +282,11 @@ a photo, `name` is required and provides both the initials and accessible name.
 Photos load lazily and asynchronously by default, with intrinsic dimensions to prevent layout
 shift; set `loading="eager"` for an above-the-fold image that needs priority.
 
-`AvatarUpload` is the avatar of a person changing their own photo: a round button on the surface
-colour (bordered, so it reads on any photo or initials) with the `upload-simple` icon sits on the avatar's lower edge and opens the file selector. Name the
-button with `uploadLabel`; the caller uploads and validates, and sets `busy` meanwhile. Files
+`AvatarUpload` is the avatar of a person changing their own photo: a round button in the
+secondary button colors, on the page background so it reads on any photo or initials, with the
+`upload-simple` icon sits on the avatar's lower edge and opens the file selector. Name the
+button with `uploadLabel`; the caller uploads and validates, and sets `busy` meanwhile: the
+icon turns into a spinner and clicks are ignored. Files
 that do not match `accept` (MIME types or extensions) never reach `onFiles`: they go to
 `onReject`, for a danger toast. The server still checks the content. Use it
 with `size="xl"` in profile editors instead of a `FileUpload`.

@@ -1081,6 +1081,8 @@
     display: inline-flex;
     flex: none;
   }
+  /* Secondary button colors; the page background stands in for its transparent fill so the
+     button stays opaque over the photo. */
   .w-avatar-upload__button {
     position: absolute;
     right: 0;
@@ -1092,17 +1094,17 @@
     height: var(--w-size-control-sm);
     border: var(--w-border-width-thin) solid var(--w-color-border-strong);
     border-radius: var(--w-radius-full);
-    background-color: var(--w-color-bg-surface);
+    background-color: var(--w-color-bg-canvas);
     color: var(--w-color-text-primary);
     box-shadow: var(--w-shadow-floating);
     cursor: pointer;
-    transition:
-      background-color var(--w-duration-base) var(--w-easing-standard),
-      color var(--w-duration-base) var(--w-easing-standard);
+    transition-property: border-color, color;
+    transition-duration: var(--w-duration-base);
+    transition-timing-function: var(--w-easing-standard);
   }
-  .w-avatar-upload__button:hover {
-    background-color: var(--w-color-bg-subtle);
-    color: var(--w-color-action-primary);
+  .w-avatar-upload__button:hover:not([aria-busy='true']) {
+    border-color: var(--w-color-text-link);
+    color: var(--w-color-text-link);
   }
   .w-avatar-upload__button:focus-visible {
     outline: var(--w-focus-ring-width) solid var(--w-color-focus-ring);
