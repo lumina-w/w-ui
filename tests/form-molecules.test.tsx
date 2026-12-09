@@ -344,6 +344,8 @@ describe('SearchField', () => {
     const input = screen.getByRole('searchbox', { name: 'Search posts' });
     expect(screen.getByText('/')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Clear search' })).not.toBeInTheDocument();
+    // The glass sits after the input, on the right.
+    expect(input.parentElement!.lastElementChild).toHaveClass('w-search__icon');
 
     await userEvent.type(input, 'tokens');
     expect(input).toHaveValue('tokens');
@@ -351,6 +353,9 @@ describe('SearchField', () => {
     expect(screen.queryByText('/')).not.toBeInTheDocument();
 
     const clearBtn = screen.getByRole('button', { name: 'Clear search' });
+    expect(clearBtn).toHaveClass('w-search__clear');
+    expect(clearBtn).not.toHaveClass('w-icon-button');
+    expect(input.parentElement!.querySelector('.w-search__icon')).toBeNull();
     await userEvent.click(clearBtn);
     expect(input).toHaveValue('');
     expect(input).toHaveFocus();

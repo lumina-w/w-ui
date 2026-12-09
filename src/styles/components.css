@@ -3138,9 +3138,22 @@
     -webkit-appearance: none;
     appearance: none;
   }
+  /* A bare icon like the password reveal: no border or fill, the same box as the glass it
+     replaces. */
   .w-search__clear {
+    display: grid;
     flex: none;
-    margin-right: calc(var(--w-space-1-5) * -1);
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .w-search__clear:focus-visible {
+    outline: var(--w-border-width-thick) solid var(--w-color-focus-ring);
+    outline-offset: var(--w-space-1);
+    border-radius: var(--w-radius-control);
   }
   .w-search__shortcut {
     display: inline-flex;
