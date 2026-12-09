@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 export interface BentoProps extends HTMLAttributes<HTMLElement> {
   as?: 'div' | 'ul' | 'ol';
   children: ReactNode;
+  /** Cells edge to edge, split by light dividers. */
   cells?: boolean;
 }
 /** Responsive grid; callers provide list items when using a list container. */
