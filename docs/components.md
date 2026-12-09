@@ -421,16 +421,16 @@ tabs; Tab goes into the panel. Name the set with `label`. For navigation between
 
 ## Page loader
 
-Full-screen cover on the first load and between pages. The mark breathes; on `brand` a blue bar
-fills under it. It shows at once and fades out when `active` turns false; a status message
-("Loading page") is announced while it is on.
+Full-screen cover on the first load and between pages, on the current theme. The mark breathes
+and, unless `progress` is false, an accent bar fills under it. It shows at once and fades out
+when `active` turns false; a status message ("Loading page") is announced while it is on.
 
-| Product       | Tone     | Replaces                                                             |
-| ------------- | -------- | -------------------------------------------------------------------- |
-| Lúmina W page | `brand`  | `Loader.astro` and `scripts/loader.ts` (first load)                  |
-| Blog W        | `brand`  | `.loader` in `NavigationTransitions.tsx` (between pages)             |
-| Lúmina W OS   | `brand`  | the centered "Loading" text while the session is checked (`App.tsx`) |
-| wavival.dev   | `canvas` | `#navigation-loader` in `Layout.astro` (between pages)               |
+| Product       | Replaces                                                             |
+| ------------- | -------------------------------------------------------------------- |
+| Lúmina W page | `Loader.astro` and `scripts/loader.ts` (first load)                  |
+| Blog W        | `.loader` in `NavigationTransitions.tsx` (between pages)             |
+| Lúmina W OS   | the centered "Loading" text while the session is checked (`App.tsx`) |
+| wavival.dev   | `#navigation-loader` in `Layout.astro` (between pages)               |
 
 Drive `active` the same way everywhere: `internalNavigation(event)` tells whether a click
 leaves for another page of the site (it skips modified clicks, new tabs, downloads, other
