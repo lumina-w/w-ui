@@ -556,7 +556,11 @@ optional independent actions. `EmptyState` explains an empty result and can incl
 `ProductCard`, `ArticleCard` and `ProjectCard` provide structured product, editorial and project
 compositions. Article bookmarks are controlled by the caller; product and project content and
 links are supplied by the caller. Article layouts include grid and horizontal, and project cards
-can be featured or wide. Article cards also support the tall layout.
+can be featured or wide. Article cards also support the tall layout. An article card is built
+from library pieces only: the category is a `Tag`, the date and reading time `Meta`, the read
+link a tertiary `Button` below the description, and the author a `Byline` under it (give the
+author an `href` so the name is a list `TextLink`); the featured layout adds its label as a
+default `Eyebrow`.
 
 ## Byline
 
@@ -591,7 +595,8 @@ which handles validation and upload.
 ## Project brief and bento
 
 `ProjectBrief` shows labelled project details as a description list, and `Bento` arranges content
-in a responsive grid.
+in a responsive grid: cells apart with a gap, or `cells` to set them edge to edge, split by light
+dividers (the default `Divider` color).
 
 ## Marquee
 

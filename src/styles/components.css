@@ -2298,10 +2298,12 @@
     gap: 22px;
     padding: 32px 24px;
   }
-  .w-article-featured__meta {
+  .w-article-featured__meta,
+  .w-article-card__meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: var(--w-space-2-5);
   }
   .w-article-featured__title {
     max-width: 20ch;
@@ -2315,20 +2317,16 @@
     max-width: 54ch;
     margin: 0;
   }
+  .w-article-card .w-button,
   .w-article-featured .w-button {
     align-self: flex-start;
   }
   .w-article-featured__footer {
     display: flex;
-    flex-direction: column;
-    gap: 22px;
-    margin-top: auto;
-  }
-  .w-article-featured__actions {
-    display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--w-space-2-5);
+    margin-top: auto;
   }
   @media (min-width: 900px) {
     .w-article-featured {
@@ -2535,8 +2533,15 @@
     margin: 0;
     padding: 0;
   }
+  /* Cells sit edge to edge, split by light dividers (the default Divider color): the grid
+     background shows through a one-border gap. */
   .w-bento--cells {
-    gap: 0;
+    gap: var(--w-border-width-thin);
+    border: var(--w-border-width-thin) solid var(--w-color-border-default);
+    background-color: var(--w-color-border-default);
+  }
+  .w-bento--cells > * {
+    background-color: var(--w-color-bg-canvas);
   }
   .w-floating-actions {
     position: fixed;

@@ -258,6 +258,31 @@ describe('section pieces', () => {
     expect(screen.getByRole('link', { name: 'Read case' })).toHaveAttribute('href', '/project');
     expect(screen.getByText('Featured')).toBeInTheDocument();
   });
+  it('builds article cards from a category tag, a read link above the byline and an eyebrow', () => {
+    const props = {
+      image: { src: '/article.png', alt: 'Article cover' },
+      category: { label: 'Technology', href: '/technology' },
+      title: 'Article',
+      href: '/article',
+      description: 'Excerpt',
+      author: { name: 'Ana Torres', href: '/author' },
+      readLabel: 'Read article',
+      saved: false,
+      saveLabel: 'Save article',
+      onSave: () => undefined,
+    };
+    const { container, rerender } = render(<ArticleCard {...props} />);
+    expect(screen.getByRole('link', { name: 'Technology' })).toHaveClass('w-tag');
+    const read = screen.getByRole('link', { name: 'Read article' });
+    expect(read).toHaveClass('w-button--tertiary');
+    const author = screen.getByRole('link', { name: 'Ana Torres' });
+    expect(author).toHaveClass('w-text-link--list');
+    expect(read.compareDocumentPosition(author) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    rerender(<ArticleCard {...props} featured featuredLabel="Featured" />);
+    expect(screen.getByText('Featured')).toHaveClass('w-eyebrow');
+    expect(screen.getByRole('link', { name: 'Technology' })).toHaveClass('w-tag');
+    expect(container.querySelector('.w-badge')).toBeNull();
+  });
   it('renders media and independent links in edge and inset cards', () => {
     const { rerender } = render(
       <Card media={<img src="/cover.png" alt="Cover" />}>

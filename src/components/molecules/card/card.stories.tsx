@@ -36,7 +36,7 @@ function ArticleExample({
       title="An example article"
       href="#article"
       description="A short introduction to the article."
-      author={{ name: 'Ana Torres', meta: 'Editor' }}
+      author={{ name: 'Ana Torres', href: '#author', meta: 'Editor' }}
       meta={[
         { id: 'date', children: 'December 3, 2026' },
         { id: 'time', children: '6 min read', icon: 'clock' },

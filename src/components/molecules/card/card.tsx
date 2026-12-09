@@ -2,9 +2,11 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Badge, StatusBadge } from '@/components/atoms/badge/badge';
 import { Button, IconButton } from '@/components/atoms/button/button';
+import { Eyebrow } from '@/components/atoms/eyebrow/eyebrow';
 import { Index } from '@/components/atoms/index-number/index-number';
 import { List } from '@/components/atoms/marker/marker';
 import { StatusDot } from '@/components/atoms/status-dot/status-dot';
+import { Tag } from '@/components/atoms/tag/tag';
 import { Heading, Text } from '@/components/atoms/text/text';
 import { TextLink } from '@/components/atoms/text-link/text-link';
 import { Figure, type FigureProps } from '@/components/molecules/figure/figure';
@@ -144,8 +146,9 @@ export function ArticleCard({
           </a>
         }
       >
+        {featuredLabel && <Eyebrow>{featuredLabel}</Eyebrow>}
         <div className="w-article-featured__meta">
-          {featuredLabel && <Badge>{featuredLabel}</Badge>}
+          <Tag href={category.href}>{category.label}</Tag>
           {meta?.length ? (
             <Meta items={meta} />
           ) : (
@@ -158,21 +161,19 @@ export function ArticleCard({
         <Text variant="body-lg" tone="secondary" className="w-article-featured__description">
           {description}
         </Text>
+        {readLabel && (
+          <Button href={href} variant="tertiary">
+            {readLabel}
+          </Button>
+        )}
         <div className="w-article-featured__footer">
           <Byline {...author} size="md" />
-          <div className="w-article-featured__actions">
-            {readLabel && (
-              <Button href={href} variant="tertiary">
-                {readLabel}
-              </Button>
-            )}
-            <IconButton
-              label={saveLabel}
-              icon={saved ? 'bookmark-simple-fill' : 'bookmark-simple'}
-              pressed={saved}
-              onClick={onSave}
-            />
-          </div>
+          <IconButton
+            label={saveLabel}
+            icon={saved ? 'bookmark-simple-fill' : 'bookmark-simple'}
+            pressed={saved}
+            onClick={onSave}
+          />
         </div>
       </Card>
     );
@@ -187,18 +188,21 @@ export function ArticleCard({
       )}
       media={<Figure {...image} ratio="4/3" />}
     >
-      <TextLink className="w-article-card__category" href={category.href}>
-        <Text as="span" variant="label-sm" tone="link">
-          {category.label}
-        </Text>
-      </TextLink>
-      {meta && meta.length > 0 && <Meta items={meta} />}
+      <div className="w-article-card__meta">
+        <Tag href={category.href}>{category.label}</Tag>
+        {meta && meta.length > 0 && <Meta items={meta} />}
+      </div>
       <Heading level={3} variant="heading-sm" className="w-article-card__title">
         <TextLink href={href}>{title}</TextLink>
       </Heading>
       <Text tone="secondary" className="w-article-card__description">
         {description}
       </Text>
+      {readLabel && (
+        <Button href={href} variant="tertiary">
+          {readLabel}
+        </Button>
+      )}
       <div className="w-article-card__footer">
         <Byline {...author} />
         <IconButton
