@@ -304,6 +304,11 @@ describe('section pieces', () => {
       screen.getByRole('group', { name: 'Shortcuts' }).querySelectorAll('button'),
     ).toHaveLength(2);
   });
+  it('links the byline name as a list text link', () => {
+    render(<Byline name="Ana Torres" href="/author" />);
+    expect(screen.getByRole('link', { name: 'Ana Torres' })).toHaveClass('w-text-link--list');
+  });
+
   it('uses the requested heading levels and labels', () => {
     render(
       <>

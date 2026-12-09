@@ -25,7 +25,13 @@ export function Byline({ name, src, href, meta, size = 'sm', className }: Byline
       </span>
       <div>
         <Text as="div" className="w-byline__name">
-          {href ? <TextLink href={href}>{name}</TextLink> : name}
+          {href ? (
+            <TextLink href={href} variant="list">
+              {name}
+            </TextLink>
+          ) : (
+            name
+          )}
         </Text>
         {meta && (
           <Text as="div" variant="caption" tone="secondary" className="w-byline__meta">
