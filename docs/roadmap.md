@@ -11,6 +11,7 @@ leave this file and get their section in [components.md](/docs/components.md).
 - [Molecules](#molecules)
 - [Organisms](#organisms)
 - [Foundations](#foundations)
+- [Brand icons](#brand-icons)
 - [Adoption](#adoption)
 
 <!-- tocstop -->
@@ -44,6 +45,11 @@ Next implementation stage:
 
 - Icons the pending pieces need (for example a "more" glyph for row menus), named after
   Phosphor as in [icons.md](/docs/icons.md).
+
+## Brand icons
+
+- [ ] **Regenerate the `lumina-w` and `wavival` brand icons from the brand master**: `apple-touch-icon.png` (180, opaque), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (mark inside the safe zone) and `favicon.ico` with 16, 32 and 48 px (today 16 px only). The change is on the branch `chore/refresh-brand-icons` (pushed, no pull request yet). Depends on: the owner.
+- [ ] **Release it** so Lúmina W OS front can upgrade `@lumina-w/w-ui` and pick the icons up (its roadmap tracks the upgrade). Depends on: the item above and CI.
 
 ## Adoption
 
