@@ -22,6 +22,7 @@ function Example({
   describedBy?: string;
 }) {
   const [value, setValue] = useState(initial);
+  const [currency, setCurrency] = useState('COP');
   const state = disabledReason
     ? { disabled: true, disabledReason }
     : { disabled: false, disabledReason: '' };
@@ -29,7 +30,10 @@ function Example({
     <MoneyInput
       aria-describedby={describedBy}
       aria-label="Amount"
-      currency="COP"
+      currencies={['COP', 'USD']}
+      currency={currency}
+      currencyLabel="Currency"
+      onCurrencyChange={setCurrency}
       invalid={invalid}
       locale="es-CO"
       placeholder={placeholder}
