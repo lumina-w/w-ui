@@ -8,13 +8,35 @@ leave this file and get their section in [components.md](/docs/components.md).
 
 <!-- toc -->
 
+- [Storybook review](#storybook-review)
 - [Molecules](#molecules)
 - [Templates and sections](#templates-and-sections)
 - [Adoption](#adoption)
 
 <!-- tocstop -->
 
-## Molecules
+## Storybook review
+
+Component by component review of the stories, in alphabetical order (2026-12-09). Atoms and
+molecules up to `AuthorCard` are reviewed; it continues from `AuthorCard`. Decided and pending:
+
+- Inputs without an error state: add `invalid` with its `ErrorText` story to `Radio` and
+  `ChoiceChip`, and `disabled` with `disabledReason` to `TagInput`. `Switch` and `Slider` stay
+  without an error state.
+- Button order: no two buttons of the same variant side by side in any card, module, form or
+  dialog, one variant per button, from right to left; only footer, sidebar and navbar repeat a
+  style. Fix `ActionBar` first, then check the rest.
+- `danger` buttons only for signing out, deleting an account or deleting something important;
+  dialogs that use it to cancel or for secondary actions switch to `secondary`, as
+  `ApprovalItem` does.
+- `CookieConsent`: center its buttons; the tertiary preferences link stays where it is.
+- `Disclosure`: the `Usage` wrapper in the stories sets its title and description apart from the
+  component; drop it so the story shows the component's own spacing.
+- `ShareActions` and `SocialLinks`: decide whether both are needed.
+- Merge `ResponsiveTabs` into `Tabs`, keeping the dropdown menu on mobile.
+- `Agenda`: two columns on desktop, one on tablet and mobile; the time and date marker centered
+  on its row.
+- `ArticleHeader`: show the category as a `Tag`, as `ArticleCard` does.
 
 The molecules listed in [components.md](/docs/components.md) are implemented. Interaction and
 accessibility verification and review against the products that will use them are still in progress.
