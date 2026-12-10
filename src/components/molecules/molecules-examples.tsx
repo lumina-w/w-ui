@@ -5,7 +5,6 @@ import wavivalIcon from '@/assets/brands/wavival/icon-192.png';
 import { Modes, Usage } from '@/components/story-kit';
 import { CodeBlock } from '@/components/molecules/code-block/code-block';
 import { Figure } from '@/components/molecules/figure/figure';
-import { Logo } from '@/components/molecules/logo/logo';
 import { Meta as MetaLine } from '@/components/molecules/meta/meta';
 import { Notice } from '@/components/molecules/notice/notice';
 import { Stat } from '@/components/molecules/stat/stat';
@@ -13,7 +12,6 @@ import { Breadcrumbs } from '@/components/molecules/breadcrumbs/breadcrumbs';
 import { PageLoader } from '@/components/molecules/page-loader/page-loader';
 import { Tabs } from '@/components/molecules/tabs/tabs';
 import { Text } from '@/components/atoms/text/text';
-import { Button } from '@/components/atoms/button/button';
 import { DropdownMenu } from '@/components/molecules/dropdown-menu/dropdown-menu';
 import { SegmentedFilter } from '@/components/molecules/segmented-filter/segmented-filter';
 import { Accordion, Disclosure } from '@/components/molecules/disclosure/disclosure';
@@ -25,40 +23,6 @@ import { Accordion, Disclosure } from '@/components/molecules/disclosure/disclos
 const meta = { title: 'Molecules/Overview' } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
-
-export const Logos: Story = {
-  render: () => (
-    <Modes>
-      <Usage
-        title="logo"
-        use="Mark plus wordmark in headers and footers. Apps can add their product name after the divider."
-      >
-        <Logo brand="wavival" src={wavivalIcon} />
-        <Logo brand="lumina-w" src={luminaWIcon} />
-        <Logo
-          brand="lumina-w"
-          product={
-            <Button href="#docs" variant="tertiary">
-              Docs
-            </Button>
-          }
-          size="sm"
-          src={luminaWIcon}
-        />
-        <Logo
-          brand="lumina-w"
-          product={
-            <Button href="#app" variant="tertiary">
-              App
-            </Button>
-          }
-          size="sm"
-          src={luminaWIcon}
-        />
-      </Usage>
-    </Modes>
-  ),
-};
 
 export const MetaLines: Story = {
   render: () => (
@@ -231,25 +195,22 @@ function LoaderFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export const PageLoaders: Story = {
+export const PageLoaderWavival: Story = {
   render: () => (
     <Modes>
-      <Usage
-        title="page loader"
-        use="A breathing mark and loading bar on the current theme's background."
-      >
-        <LoaderFrame>
-          <PageLoader active mark={luminaWIcon} />
-        </LoaderFrame>
-      </Usage>
-      <Usage
-        title="page loader: second mark"
-        use="A breathing mark and loading bar on the current theme's background."
-      >
-        <LoaderFrame>
-          <PageLoader active mark={wavivalIcon} />
-        </LoaderFrame>
-      </Usage>
+      <LoaderFrame>
+        <PageLoader active mark={wavivalIcon} />
+      </LoaderFrame>
+    </Modes>
+  ),
+};
+
+export const PageLoaderLuminaW: Story = {
+  render: () => (
+    <Modes>
+      <LoaderFrame>
+        <PageLoader active mark={luminaWIcon} />
+      </LoaderFrame>
     </Modes>
   ),
 };
