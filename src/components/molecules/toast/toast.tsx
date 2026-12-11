@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
   type ReactNode,
+  type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/cn';
@@ -140,6 +141,36 @@ function useToastHost() {
   return useSyncExternalStore(watchDialogs, topModal, () => null);
 }
 
+/**
+ * Dialogs, menus and tooltips open in the browser's top layer, which no z-index can rise above.
+ * The stack is a manual popover so it lives in the top layer too, and it is shown again each time
+ * something else opens there, which puts it last: above every modal, menu and tooltip.
+ */
+function useTopLayer(ref: RefObject<HTMLElement | null>, host: Element | null) {
+  useEffect(() => {
+    const node = ref.current;
+    // Without the popover API the stack keeps its z-index instead of disappearing.
+    if (!node || typeof node.showPopover !== 'function') return;
+    node.setAttribute('popover', 'manual');
+    const raise = () => {
+      if (!node.isConnected) return;
+      // Hiding a popover that is not shown does nothing; showing it twice would throw.
+      node.hidePopover();
+      node.showPopover();
+    };
+    raise();
+    const onToggle = (event: Event) => {
+      if (event.target !== node && (event as ToggleEvent).newState === 'open') raise();
+    };
+    document.addEventListener('toggle', onToggle, true);
+    const stop = watchDialogs(raise);
+    return () => {
+      document.removeEventListener('toggle', onToggle, true);
+      stop();
+    };
+  }, [ref, host]);
+}
+
 /** Fixed stack in a corner of the screen; render it once per app. Polite announcements. */
 export function ToastRegion({
   toasts,
@@ -149,11 +180,14 @@ export function ToastRegion({
   closeLabel,
 }: ToastRegionProps) {
   const host = useToastHost();
+  const ref = useRef<HTMLElement>(null);
+  useTopLayer(ref, host);
   const region = (
     <section
       aria-label={label}
       aria-live="polite"
       className={cn('w-toast-region', `w-toast-region--${placement}`)}
+      ref={ref}
     >
       {toasts.map(({ id, ...toast }) => (
         <Toast closeLabel={closeLabel} key={id} onClose={() => onDismiss(id)} {...toast} />
